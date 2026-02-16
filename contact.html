@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact • Wesley Methodist Church Melbourne</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge" aria-hidden="true"><img src="logo.png" alt=""></span>
+      <span>Wesley Methodist Church Melbourne</span>
+    </a>
+
+    <button class="navbtn" data-navbtn aria-label="Open menu">☰</button>
+    
+    <nav class="navlinks" data-navlinks>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="sermons.html">Sermons</a>
+      <a href="events.html">Events</a>
+      <a href="give.html" class="cta">Give</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+  <section class="page-title">
+    <div class="container">
+      <div class="breadcrumb">Home / Contact</div>
+      <h1>Contact Us</h1>
+      <p>We’d love to hear from you. Send a message and we’ll reply soon.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid3">
+      <div class="card" style="grid-column: span 2;">
+        <h2>Send a message</h2>
+        <form id="contactForm">
+          <div class="form-row">
+            <input class="input" name="name" placeholder="Your name" required />
+            <input class="input" name="email" type="email" placeholder="Your email" required />
+          </div>
+          <div style="height:12px"></div>
+          <input class="input" name="subject" placeholder="Subject" required />
+          <div style="height:12px"></div>
+          <textarea name="message" placeholder="Your message..." required></textarea>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Send</button>
+            <a class="button" href="tel:+61434144565">Call Rev. Charles Amani</a>
+            <a class="button" href="tel:+61411168049">Call Fiston Tai</a>
+          </div>
+          <div class="notice" id="notice"></div>
+        </form>
+        <div class="notice">Note: this form opens your email app (no server needed). If you want real form submissions, I can add a free Formspree/Netlify form setup.</div>
+      </div>
+
+      <div class="card">
+        <h2>Visit us</h2>
+        <p class="meta"><strong>Address:</strong><br/>17 Richards Rd, Hoppers Crossing VIC 3029</p>
+        <p class="meta"><strong>Sunday Service:</strong><br/>2:20 PM</p>
+        <p class="meta"><strong>Rev. Charles Amani:</strong><br/>+61 434 144 565</p>
+        <p class="meta"><strong>Fiston Tai:</strong><br/>+61 411 168 049</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="small">© <span id="y"></span> Wesley Methodist Church Melbourne.</div>
+    <div class="small">17 Richards Rd, Hoppers Crossing VIC 3029 • Service: Sunday 2:20 PM • Phone: +61 434 144 565 (Rev. Charles Amani), +61 411 168 049 (Fiston Tai)</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  // This form opens the user's email app with pre-filled content (no server needed)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(this).entries());
+    const to = "wesleychurchmelbourne@example.com";
+    const subject = encodeURIComponent(data.subject);
+    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}\n\nSent from the Wesley Methodist Church Melbourne website`);
+    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    document.getElementById('notice').textContent = "Opening your email app to send the message…";
+  });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
